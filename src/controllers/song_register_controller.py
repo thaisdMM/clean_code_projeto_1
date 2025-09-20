@@ -8,7 +8,7 @@ class SongRegisterController:
             self.__verify_if_song_already_registered(new_song_informations)
 
             self.__insert_song(new_song_informations)
-            self.__format_response(new_song_informations)
+            return self.__format_response(new_song_informations)
         except Exception as exception:
             return self.__format_error_response(exception)
 

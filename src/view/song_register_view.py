@@ -1,7 +1,8 @@
 import os
 
+
 class SongRegisterView:
-    
+
     def registry_song_initial(self) -> dict:
         self.__clear()
         print("Implementar Nova Musica: \n\n")
@@ -11,8 +12,31 @@ class SongRegisterView:
         year = input("Determine o ano de publicacao: ")
 
         new_song_informations = {"title": title, "artist": artist, "year": year}
-        
+
         return new_song_informations
-    
+
+    def register_song_success(self, controller_response: dict) -> None:
+        self.__clear()
+        message = """
+            Musica Cadastrada com Sucesso!
+
+            * Titulo: {}
+            * Quantidade: {}
+            """.format(
+            controller_response["attributes"]["title"], controller_response["count"]
+        )
+        print(message)
+
+    def register_song_fail(self, controller_response: dict) -> None:
+        self.__clear()
+        message = """
+            Falha ao registrar musica.
+
+            * Erro: {}
+            """.format(
+            controller_response["error"]
+        )
+        print(message)
+
     def __clear(self):
         os.system("cls||clear")
