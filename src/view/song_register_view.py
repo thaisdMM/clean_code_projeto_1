@@ -1,4 +1,5 @@
 import os
+import platform
 
 
 class SongRegisterView:
@@ -39,4 +40,7 @@ class SongRegisterView:
         print(message)
 
     def __clear(self):
-        os.system("cls||clear")
+        if platform.system() == "Windows":
+            os.system("cls")
+        else:
+            os.system("clear")
